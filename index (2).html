@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом, Лиза ❄️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #1a2a4a 0%, #0a0f1e 60%, #05070f 100%);
+    font-family: 'Segoe UI', -apple-system, sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 10px 60px;
+    position: relative;
+  }
+
+  /* ---------- СНЕГ ---------- */
+  .snowflake {
+    position: fixed; top: -10px; color: #fff; opacity: 0.7;
+    pointer-events: none; animation: fall linear infinite; z-index: 1;
+  }
+  @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+
+  /* ---------- СТАРТОВЫЙ ЭКРАН ---------- */
+  .intro {
+    position: fixed; inset: 0; z-index: 400;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    background: radial-gradient(ellipse at center, #16233d 0%, #070b14 100%);
+    transition: opacity 0.7s ease, visibility 0.7s;
+  }
+  .intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .intro-letter {
+    width: min(720px, 94vw);
+    background: linear-gradient(160deg, #fdf6e3, #f7ecd2);
+    color: #3a2e1f;
+    border-radius: 20px;
+    padding: 52px 44px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.75), 0 0 0 10px rgba(255,216,107,0.28);
+    font-family: Georgia, 'Times New Roman', serif;
+    text-align: center;
+    position: relative;
+    transform: scale(0.9);
+    opacity: 0;
+    animation: introIn 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) 0.2s forwards;
+  }
+  @keyframes introIn {
+    to { transform: scale(1); opacity: 1; }
+  }
+  .intro-letter::before {
+    content: '';
+    position: absolute; inset: 14px;
+    border: 2px dashed rgba(180,140,70,0.45);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  .intro-title {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    color: #8a5a1e;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+  .intro-text {
+    font-size: clamp(1rem, 2.6vw, 1.25rem);
+    line-height: 1.75;
+    white-space: pre-line;
+    margin-bottom: 30px;
+  }
+  .intro-btn {
+    background: linear-gradient(90deg, #ff9a5a, #ff6b9d);
+    border: none; color: #fff;
+    font-size: 1.1rem; font-weight: 600;
+    padding: 15px 46px;
+    border-radius: 36px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .intro-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 28px rgba(255,107,157,0.55);
+  }
+
+  /* ---------- ЗАГОЛОВОК ---------- */
+  h1 {
+    font-size: clamp(1.6rem, 6vw, 2.6rem);
+    text-align: center; margin: 10px 0 5px;
+    background: linear-gradient(90deg, #ffd86b, #ff9a5a, #ff6b9d, #ffd86b);
+    background-size: 300% auto;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; animation: shine 4s linear infinite; z-index: 2;
+  }
+  @keyframes shine { to { background-position: 300% center; } }
+  .subtitle {
+    color: #9fb3d1; font-size: 0.95rem; text-align: center;
+    margin-bottom: 25px; z-index: 2;
+  }
+
+  /* ============================================================
+     ЁЛКА
+     ============================================================ */
+  .tree-wrap {
+    position: relative;
+    width: 360px;
+    height: 440px;
+    margin-bottom: 10px;
+    z-index: 2;
+    flex-shrink: 0;
+    filter: drop-shadow(0 18px 30px rgba(0,0,0,0.55));
+  }
+
+  .tier {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #2ecf6e 0%, #17a052 55%, #0d7a3c 100%);
+    clip-path: polygon(
+      50% 0%,
+      62% 22%, 56% 22%,
+      72% 46%, 64% 46%,
+      86% 72%, 74% 72%,
+      100% 100%,
+      0% 100%,
+      26% 72%, 14% 72%,
+      36% 46%, 28% 46%,
+      44% 22%, 38% 22%
+    );
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+  }
+  .tier1 { bottom: 30px; width: 360px; height: 170px; }
+  .tier2 { bottom: 140px; width: 290px; height: 155px; background: linear-gradient(180deg, #35d97a 0%, #1aab58 55%, #0f8342 100%); }
+  .tier3 { bottom: 240px; width: 220px; height: 140px; background: linear-gradient(180deg, #3ce085 0%, #1fb65f 55%, #118a46 100%); }
+  .tier4 { bottom: 335px; width: 150px; height: 120px; background: linear-gradient(180deg, #45e88f 0%, #23c067 55%, #14934b 100%); }
+
+  .snowcap {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #ffffff 0%, #dceeff 100%);
+    border-radius: 50%;
+    filter: blur(0.5px);
+    box-shadow: 0 4px 12px rgba(180,220,255,0.5);
+    z-index: 3;
+  }
+  .snowcap1 { bottom: 168px; width: 180px; height: 26px; }
+  .snowcap2 { bottom: 266px; width: 130px; height: 22px; }
+  .snowcap3 { bottom: 360px; width: 88px; height: 18px; }
+
+  .star-svg {
+    position: absolute;
+    top: -6px; left: 50%;
+    transform: translateX(-50%);
+    width: 70px; height: 70px;
+    z-index: 6;
+    animation: starGlow 1.8s ease-in-out infinite alternate;
+  }
+  @keyframes starGlow {
+    from { filter: drop-shadow(0 0 6px #ffd86b); transform: translateX(-50%) scale(1); }
+    to   { filter: drop-shadow(0 0 22px #ffd86b); transform: translateX(-50%) scale(1.12); }
+  }
+
+  .trunk {
+    position: absolute;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%);
+    width: 44px; height: 54px;
+    background: linear-gradient(180deg, #7a4b22, #4a2e15);
+    border-radius: 6px 6px 8px 8px;
+    z-index: 1;
+    box-shadow: inset -4px 0 8px rgba(0,0,0,0.3);
+  }
+
+  .snowdrift {
+    position: absolute;
+    bottom: 4px;
+    background: radial-gradient(ellipse at center, #ffffff 0%, #cfe4ff 70%, transparent 100%);
+    border-radius: 50%;
+    z-index: 5;
+  }
+  .snowdrift1 { left: -10px; width: 200px; height: 40px; }
+  .snowdrift2 { right: -10px; width: 200px; height: 38px; }
+  .snowdrift3 { left: 50%; transform: translateX(-50%); bottom: 10px; width: 260px; height: 46px; z-index: 4; }
+
+  .ornament {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 5;
+    transform: translate(-50%, -50%);
+    box-shadow: inset -3px -3px 6px rgba(0,0,0,0.45), 0 0 10px currentColor;
+    animation: ornSwing 2.4s ease-in-out infinite alternate;
+  }
+  .ornament::before {
+    content: '';
+    position: absolute;
+    top: 14%; left: 22%;
+    width: 30%; height: 30%;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    filter: blur(1px);
+  }
+  .ornament::after {
+    content: '';
+    position: absolute;
+    top: -8px; left: 50%;
+    transform: translateX(-50%);
+    width: 2px; height: 8px;
+    background: #d4a43a;
+  }
+  @keyframes ornSwing {
+    from { transform: translate(-50%, -50%) rotate(-4deg); }
+    to   { transform: translate(-50%, -50%) rotate(4deg); }
+  }
+
+  .garland {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  /* ---------- ПОДАРКИ ---------- */
+  .gifts {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 18px; max-width: 760px; margin-top: 20px; z-index: 2;
+  }
+  .gift {
+    position: relative; width: 110px; cursor: pointer;
+    transition: transform 0.25s ease, filter 0.25s ease, opacity 0.35s ease;
+    animation: floaty 3s ease-in-out infinite;
+    user-select: none;
+  }
+  .gift:nth-child(even) { animation-delay: 0.6s; }
+  .gift:nth-child(3n)   { animation-delay: 1.1s; }
+  @keyframes floaty {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-6px); }
+  }
+  .gift:hover { transform: scale(1.08) translateY(-6px); filter: brightness(1.15); }
+  .gift.opened { animation: none; opacity: 0.35; cursor: default; }
+  .gift.opened:hover { transform: none; filter: none; }
+
+  body.focus-mode .gift:not(.active-gift) {
+    opacity: 0; pointer-events: none; transform: scale(0.7);
+  }
+
+  .gift-box {
+    width: 100px; height: 80px; margin: 0 auto; border-radius: 6px;
+    position: relative;
+    box-shadow: inset -6px -6px 12px rgba(0,0,0,0.25), 0 6px 14px rgba(0,0,0,0.4);
+  }
+  .gift-box::before {
+    content: ''; position: absolute; top: -12px; left: -6px;
+    width: 112px; height: 22px; border-radius: 5px;
+    background: inherit; filter: brightness(1.12);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  }
+  .gift-box::after {
+    content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 92px;
+    background: linear-gradient(#ffd86b, #e2b93b);
+    border-radius: 2px; box-shadow: 0 0 6px rgba(255,216,107,0.6);
+  }
+  .bow {
+    position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
+    width: 34px; height: 18px; background: #ffd86b;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 0 8px rgba(255,216,107,0.7);
+  }
+  .bow::before, .bow::after {
+    content: ''; position: absolute; top: 0; width: 17px; height: 18px;
+    background: #ffd86b; border-radius: 50%;
+  }
+  .bow::before { left: -12px; }
+  .bow::after  { right: -12px; }
+
+  .gift-label {
+    text-align: center; font-size: 0.72rem; color: #cfd9e8;
+    margin-top: 14px; letter-spacing: 0.5px;
+  }
+
+  .progress { margin-top: 30px; font-size: 0.9rem; color: #8fa3c0; z-index: 2; }
+  .progress b { color: #ffd86b; }
+
+  /* ============================================================
+     ЦЕНТРАЛЬНЫЙ ПОДАРОК
+     ============================================================ */
+  .center-gift {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 200;
+    cursor: pointer;
+    will-change: transform;
+    transition: transform 0.55s cubic-bezier(0.34, 1.15, 0.64, 1);
+    transform-origin: 0 0;
+  }
+  .center-gift .gift-box {
+    box-shadow: inset -6px -6px 12px rgba(0,0,0,0.25), 0 10px 24px rgba(0,0,0,0.5);
+  }
+  .center-gift .tap-hint {
+    position: absolute;
+    bottom: -46px; left: 50%; transform: translateX(-50%);
+    font-size: 0.85rem; color: #ffd86b; white-space: nowrap;
+    opacity: 0; transition: opacity 0.4s ease;
+    text-shadow: 0 0 10px rgba(255,216,107,0.8);
+  }
+  .center-gift.big .tap-hint { opacity: 1; animation: hintPulse 1.4s infinite; }
+  @keyframes hintPulse {
+    0%,100% { opacity: 0.6; }
+    50%     { opacity: 1; }
+  }
+
+  /* ============================================================
+     ПИСЬМО
+     ============================================================ */
+  .letter-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.45s ease;
+  }
+  .letter-overlay.show { opacity: 1; pointer-events: auto; }
+
+  .letter {
+    width: min(1100px, 97vw);
+    max-height: 94vh;
+    overflow-y: auto;
+    background: linear-gradient(160deg, #fdf6e3, #f7ecd2);
+    color: #3a2e1f;
+    border-radius: 22px;
+    padding: 60px 56px;
+    box-shadow: 0 50px 120px rgba(0,0,0,0.8), 0 0 0 12px rgba(255,216,107,0.32);
+    transform: scale(0.45) translateY(60px);
+    opacity: 0;
+    transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s,
+                opacity 0.45s ease 0.1s;
+    position: relative;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  .letter-overlay.show .letter {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  .letter::before {
+    content: '';
+    position: absolute; inset: 20px;
+    border: 3px dashed rgba(180, 140, 70, 0.45);
+    border-radius: 14px; pointer-events: none;
+  }
+
+  /* ---------- ФОТО (одно, своё для каждого подарка) ---------- */
+  .letter-photo {
+    display: none;
+    width: min(420px, 70%);
+    margin: 0 auto 26px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35), 0 0 0 6px #fff, 0 0 0 7px rgba(180,140,70,0.35);
+    transform: rotate(-1.5deg);
+  }
+  .letter-photo.show { display: block; }
+  .letter-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 340px;
+    object-fit: cover;
+  }
+
+  /* ---------- ГАЛЕРЕЯ ---------- */
+  .letter-gallery {
+    display: none;
+    gap: 14px;
+    margin: 0 auto 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .letter-gallery.show { display: flex; }
+  .letter-gallery .g-photo {
+    width: calc(50% - 7px);
+    min-width: 160px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.32), 0 0 0 5px #fff, 0 0 0 6px rgba(180,140,70,0.3);
+    transform: rotate(-1deg);
+  }
+  .letter-gallery .g-photo:nth-child(even) { transform: rotate(1.2deg); }
+  .letter-gallery .g-photo img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .letter-emoji {
+    font-size: 76px;
+    text-align: center;
+    margin-bottom: 18px;
+    line-height: 1;
+  }
+  .letter-title {
+    font-size: 2.4rem;
+    text-align: center;
+    margin-bottom: 28px;
+    color: #8a5a1e;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .letter-text {
+    font-size: 1.55rem;
+    line-height: 1.8;
+    white-space: pre-line;
+    text-align: center;
+  }
+  .letter-close {
+    display: block;
+    margin: 40px auto 0;
+    background: linear-gradient(90deg, #ff9a5a, #ff6b9d);
+    border: none; color: #fff;
+    font-size: 1.2rem; font-weight: 600;
+    padding: 16px 52px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .letter-close:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 30px rgba(255,107,157,0.6);
+  }
+
+  /* ---------- ФИНАЛЬНАЯ КНОПКА ---------- */
+  .final-btn {
+    display: none; margin-top: 34px;
+    background: linear-gradient(90deg, #ffd86b, #ff9a5a);
+    border: none; color: #1a1a1a; font-size: 1rem; font-weight: 700;
+    padding: 14px 36px; border-radius: 30px; cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 0 24px rgba(255,216,107,0.5);
+    animation: pulse 1.6s infinite; z-index: 2;
+  }
+  .final-btn.show { display: inline-block; }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%     { transform: scale(1.05); }
+  }
+
+  /* Адаптив */
+  @media (max-width: 520px) {
+    .tree-wrap { width: 300px; height: 370px; }
+    .tier1 { width: 300px; height: 145px; bottom: 26px; }
+    .tier2 { width: 240px; height: 130px; bottom: 120px; }
+    .tier3 { width: 182px; height: 118px; bottom: 205px; }
+    .tier4 { width: 124px; height: 100px; bottom: 285px; }
+    .snowcap1 { bottom: 142px; width: 150px; height: 22px; }
+    .snowcap2 { bottom: 228px; width: 108px; height: 18px; }
+    .snowcap3 { bottom: 306px; width: 74px; height: 15px; }
+    .star-svg { width: 58px; height: 58px; }
+    .trunk { width: 36px; height: 46px; bottom: 20px; }
+    .snowdrift1, .snowdrift2 { width: 165px; height: 34px; }
+    .snowdrift3 { width: 215px; height: 38px; }
+
+    .letter { padding: 40px 24px; }
+    .letter-title { font-size: 1.7rem; }
+    .letter-text { font-size: 1.12rem; }
+    .letter-emoji { font-size: 56px; }
+    .letter-close { font-size: 1.02rem; padding: 14px 38px; margin-top: 30px; }
+    .letter-photo { width: 86%; }
+
+    .letter-gallery .g-photo { width: 100%; }
+    .letter-gallery .g-photo img { height: 180px; }
+
+    .intro-letter { padding: 36px 22px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- СТАРТОВОЕ ПИСЬМО -->
+  <div class="intro" id="intro">
+    <div class="intro-letter">
+      <div class="intro-title">Лиза, привет 👋</div>
+      <div class="intro-text">Я честно пытался написать красивое длинное поздравление.
+Но понял, что я бездарь в текстах — сколько ни старался, всё звучало либо слишком пафосно, либо слишком сухо.
+
+Поэтому решил не мучить тебя очередным «счастья, здоровья, успехов», а сделать вот такую штуку.
+
+Тут под ёлкой спрятаны подарки. Нажми на каждый — внутри то, что я правда хочу тебе сказать.
+
+С Новым годом, родная ❤️</div>
+      <button class="intro-btn" id="introBtn">Открыть ёлку 🎄</button>
+    </div>
+  </div>
+
+  <h1>С Новым годом, Лиза ❤️</h1>
+  <p class="subtitle">Нажми на подарок под ёлкой 🎁</p>
+
+  <!-- ЁЛКА -->
+  <div class="tree-wrap" id="tree">
+    <svg class="star-svg" viewBox="0 0 100 100">
+      <defs>
+        <radialGradient id="starGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff6c0"/>
+          <stop offset="50%" stop-color="#ffd86b"/>
+          <stop offset="100%" stop-color="#f39c12"/>
+        </radialGradient>
+      </defs>
+      <polygon points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"
+               fill="url(#starGrad)" stroke="#e2a020" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+
+    <div class="tier tier4"></div>
+    <div class="tier tier3"></div>
+    <div class="tier tier2"></div>
+    <div class="tier tier1"></div>
+
+    <div class="snowcap snowcap3"></div>
+    <div class="snowcap snowcap2"></div>
+    <div class="snowcap snowcap1"></div>
+
+    <div class="trunk"></div>
+
+    <div class="snowdrift snowdrift1"></div>
+    <div class="snowdrift snowdrift2"></div>
+    <div class="snowdrift snowdrift3"></div>
+
+    <svg class="garland" viewBox="0 0 360 440" preserveAspectRatio="none">
+      <path d="M 30 210 Q 90 250 180 230 T 330 210"
+            fill="none" stroke="#d4a43a" stroke-width="2" opacity="0.5"/>
+      <path d="M 60 150 Q 120 185 180 168 T 300 150"
+            fill="none" stroke="#d4a43a" stroke-width="2" opacity="0.5"/>
+      <path d="M 95 95 Q 140 122 180 110 T 265 95"
+            fill="none" stroke="#d4a43a" stroke-width="2" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <!-- ПОДАРКИ -->
+  <div class="gifts" id="gifts"></div>
+
+  <div class="progress" id="progress"></div>
+
+  <a class="final-btn" id="finalBtn" href="https://t.me/" target="_blank">Написать мне 💌</a>
+
+  <!-- ПИСЬМО -->
+  <div class="letter-overlay" id="letterOverlay">
+    <div class="letter">
+      <div class="letter-photo" id="letterPhoto">
+        <img id="letterImg" src="" alt="Фото">
+      </div>
+      <div class="letter-gallery" id="letterGallery"></div>
+      <div class="letter-emoji" id="letterEmoji">💌</div>
+      <div class="letter-title" id="letterTitle"></div>
+      <div class="letter-text" id="letterText"></div>
+      <button class="letter-close" id="letterClose">Закрыть</button>
+    </div>
+  </div>
+
+<script>
+/* ============================================================
+   СТАРТОВЫЙ ЭКРАН
+   ============================================================ */
+const intro    = document.getElementById('intro');
+const introBtn = document.getElementById('introBtn');
+introBtn.addEventListener('click', () => {
+  intro.classList.add('hide');
+  playChime();
+});
+
+/* ============================================================
+   НАСТРОЙКА ПОДАРКОВ
+   photoSrc: 'имя_файла.jpg' — показать одно своё фото
+   photos: [...] — показать галерею из нескольких фото
+   ============================================================ */
+const GIFTS = [
+  {
+    color: '#e74c3c',
+    label: 'Подарок 1',
+    emoji: '❤️',
+    title: 'Лиза, с Новым годом!',
+    photoSrc: 'my-photo.jpg',
+    text: 'Самый лучший год — это год, в котором есть ты.\n\nСпасибо, что ты рядом: за смех, за тепло, за то, что с тобой даже обычный вечер становится особенным.\n\nПусть новый год принесёт тебе всё, о чём ты мечтаешь — а я постараюсь, чтобы это случилось.'
+  },
+  {
+    color: '#3498db',
+    label: 'Подарок 2',
+    emoji: '',
+    title: 'Для тебя и Леры',
+    photoSrc: 'lera-photo.jpg',
+    text: 'Желаю, чтобы ваша дружба с Лерой с каждым годом становилась только крепче.\n\nЧтобы вы всегда были друг за друга, делились всем на свете и поддерживали в любой ситуации.\n\nПусть в новом году у вас будет ещё больше совместных воспоминаний, смеха и тёплых моментов.\n\nБерегите друг друга — такая дружба дорогого стоит.'
+  },
+  {
+    color: '#9b59b6',
+    label: 'Подарок 3',
+    emoji: '',
+    title: 'Маме и сестре',
+    text: 'Пусть в новом году у тебя, мамы и сестры всё будет хорошо.\n\nХочу, чтобы вы никогда не ссорились и всегда были друг за друга горой.\n\nВаша семья — это что-то по-настоящему классное, и пусть так остаётся всегда.\n\nБерегите родных — они самое ценное.'
+  },
+  {
+    color: '#27ae60',
+    label: 'Подарок 4',
+    emoji: '',
+    title: 'ГАШКА',
+    text: 'Желаю спокойно и уверенно пройти все сессии и закрыть предметы без долгов.\n\nПусть учёба не подкидывает неприятных сюрпризов, а всё сдаётся с первого раза.\n\nЧтобы преподаватели были адекватными, а знания сами всплывали в нужный момент.\n\nТы умница — у тебя всё получится.'
+  },
+  {
+    color: '#f39c12',
+    label: 'Подарок 5',
+    emoji: '',
+    title: 'Здоровье',
+    text: 'Самое главное пожелание — чтобы ты была здоровой.\n\nХочу, чтобы у тебя наконец появился нормальный режим сна: без ночных марафонов.\n\nПобольше воды, поменьше энергетиков, и чтобы утро начиналось с отдыха, а не с усталости.\n\nБереги себя — ты у меня одна.'
+  },
+  {
+    color: '#e84393',
+    label: 'Подарок 6',
+    emoji: '💞',
+    title: 'Про нас с тобой',
+    photos: ['photo1.jpg', 'photo2.jpg', 'photo3.jpg'],
+    text: 'Вот уже 7 месяцев, как ты рядом — и это лучшее, что случилось со мной за этот год.\n\nХочу, чтобы в новом году у нас с тобой всё было хорошо. Чтобы мы не ссорились по пустякам, а если и спорили — то быстро мирились. И чтобы всегда слышали друг друга.\n\nУ меня нет никого, кроме тебя. Мне комфортно только с тобой, и общаться я хочу только с тобой.\n\nИ ещё — прости меня. Прости за всё, что я делал не так. За все моменты, когда тебе было обидно из-за меня, за слова, которые не стоило говорить, за то, что не всегда был рядом и не всегда понимал.\n\nЯ не идеальный, но я слышу тебя и хочу становиться лучше — ради нас.\n\nТы — самое важное, что у меня есть.'
+  }
+];
+
+/* ============================================================
+   ДАЛЬШЕ МОЖНО НЕ ТРОГАТЬ
+   ============================================================ */
+const giftsContainer = document.getElementById('gifts');
+const progressEl     = document.getElementById('progress');
+const finalBtn       = document.getElementById('finalBtn');
+const letterOverlay  = document.getElementById('letterOverlay');
+const letterPhoto    = document.getElementById('letterPhoto');
+const letterImg      = document.getElementById('letterImg');
+const letterGallery  = document.getElementById('letterGallery');
+const letterEmoji    = document.getElementById('letterEmoji');
+const letterTitle    = document.getElementById('letterTitle');
+const letterText     = document.getElementById('letterText');
+const letterClose    = document.getElementById('letterClose');
+
+let openedCount = 0;
+let activeGiftEl = null;
+let activeGiftData = null;
+let stage = 'idle';
+
+/* --- Рендер подарков --- */
+GIFTS.forEach((gift, i) => {
+  const el = document.createElement('div');
+  el.className = 'gift';
+  el.dataset.index = i;
+  el.innerHTML = `
+    <div class="gift-box" style="background:${gift.color}">
+      <div class="bow"></div>
+    </div>
+    <div class="gift-label">${gift.label}</div>
+  `;
+  el.addEventListener('click', () => onGiftClick(el, gift));
+  giftsContainer.appendChild(el);
+});
+
+/* --- Клик по подарку --- */
+function onGiftClick(el, gift) {
+  if (el.classList.contains('opened')) return;
+  if (stage !== 'idle') return;
+
+  stage = 'center';
+  activeGiftData = gift;
+  playChime();
+
+  const rect = el.getBoundingClientRect();
+  const w = rect.width;
+  const h = rect.height;
+
+  const centerEl = document.createElement('div');
+  centerEl.className = 'center-gift';
+  centerEl.style.width  = w + 'px';
+  centerEl.style.height = h + 'px';
+  centerEl.style.transform = `translate(${rect.left}px, ${rect.top}px) scale(1)`;
+  centerEl.innerHTML = `
+    <div class="gift-box" style="background:${gift.color}; width:100px; height:80px; margin:0 auto;">
+      <div class="bow"></div>
+    </div>
+    <div class="tap-hint">Нажми ещё раз 👆</div>
+  `;
+  document.body.appendChild(centerEl);
+
+  el.style.visibility = 'hidden';
+  document.body.classList.add('focus-mode');
+  activeGiftEl = centerEl;
+  activeGiftEl._originEl = el;
+
+  const cx = window.innerWidth  / 2;
+  const cy = window.innerHeight / 2;
+  const scale = 3;
+
+  const dx = cx - (w * scale) / 2;
+  const dy = cy - (h * scale) / 2;
+
+  requestAnimationFrame(() => {
+    centerEl.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+    centerEl.classList.add('big');
+  });
+
+  centerEl.addEventListener('click', onCenterGiftClick);
+}
+
+/* --- Второй клик --- */
+function onCenterGiftClick() {
+  if (stage !== 'center') return;
+  stage = 'letter';
+  playChime();
+
+  activeGiftEl.animate([
+    { transform: activeGiftEl.style.transform },
+    { transform: activeGiftEl.style.transform.replace('scale(3)', 'scale(3.15)') },
+    { transform: activeGiftEl.style.transform }
+  ], { duration: 420, easing: 'ease-in-out' });
+
+  letterEmoji.textContent = activeGiftData.emoji || '💌';
+  letterTitle.textContent = activeGiftData.title;
+  letterText.textContent  = activeGiftData.text;
+
+  /* --- одно фото (своё для каждого подарка) --- */
+  if (activeGiftData.photoSrc) {
+    letterImg.src = activeGiftData.photoSrc;
+    letterImg.onerror = () => letterPhoto.classList.remove('show');
+    letterImg.onload  = () => letterPhoto.classList.add('show');
+    letterPhoto.classList.remove('show');
+  } else {
+    letterPhoto.classList.remove('show');
+    letterImg.removeAttribute('src');
+  }
+
+  /* --- галерея --- */
+  if (activeGiftData.photos && activeGiftData.photos.length) {
+    letterGallery.innerHTML = '';
+    activeGiftData.photos.forEach((src) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'g-photo';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Фото';
+      img.onerror = () => wrap.remove();
+      wrap.appendChild(img);
+      letterGallery.appendChild(wrap);
+    });
+    letterGallery.classList.add('show');
+  } else {
+    letterGallery.classList.remove('show');
+    letterGallery.innerHTML = '';
+  }
+
+  letterOverlay.classList.add('show');
+
+  const origin = activeGiftEl._originEl;
+  if (origin) {
+    origin.classList.add('opened');
+    origin.style.visibility = 'visible';
+  }
+  openedCount++;
+  updateProgress();
+}
+
+/* --- Закрытие письма --- */
+letterClose.addEventListener('click', closeLetter);
+letterOverlay.addEventListener('click', (e) => {
+  if (e.target === letterOverlay) closeLetter();
+});
+
+function closeLetter() {
+  letterOverlay.classList.remove('show');
+
+  if (activeGiftEl) {
+    const cur = activeGiftEl.style.transform;
+    activeGiftEl.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
+    activeGiftEl.style.opacity = '0';
+    activeGiftEl.style.transform = cur.replace('scale(3)', 'scale(1.5)');
+    const el = activeGiftEl;
+    setTimeout(() => el.remove(), 420);
+    activeGiftEl = null;
+  }
+  document.body.classList.remove('focus-mode');
+  stage = 'idle';
+  activeGiftData = null;
+}
+
+/* --- Прогресс --- */
+function updateProgress() {
+  progressEl.innerHTML = `Открыто <b>${openedCount}</b> из <b>${GIFTS.length}</b> подарков`;
+  if (openedCount === GIFTS.length) {
+    finalBtn.classList.add('show');
+    progressEl.innerHTML = 'Все подарки открыты! 🎉';
+  }
+}
+updateProgress();
+
+/* --- Звук --- */
+let audioCtx;
+function playChime() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    [880, 1320, 1760].forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, now + idx * 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.06 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.4);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now + idx * 0.06);
+      osc.stop(now + idx * 0.06 + 0.45);
+    });
+  } catch (e) {}
+}
+
+/* --- Снег --- */
+const snowChars = ['❄', '❅', '❆', '•', '*'];
+for (let i = 0; i < 45; i++) {
+  const flake = document.createElement('div');
+  flake.className = 'snowflake';
+  flake.textContent = snowChars[Math.floor(Math.random() * snowChars.length)];
+  flake.style.left = Math.random() * 100 + 'vw';
+  flake.style.fontSize = (Math.random() * 14 + 8) + 'px';
+  flake.style.animationDuration = (Math.random() * 8 + 6) + 's';
+  flake.style.animationDelay = (Math.random() * 8) + 's';
+  document.body.appendChild(flake);
+}
+
+/* --- Шары на ёлке --- */
+const treeEl = document.getElementById('tree');
+
+const ornaments = [
+  { x: 50, y: 82, size: 18, color: '#e74c3c' },
+  { x: 30, y: 88, size: 14, color: '#f39c12' },
+  { x: 70, y: 88, size: 14, color: '#3498db' },
+  { x: 40, y: 70, size: 16, color: '#9b59b6' },
+  { x: 60, y: 70, size: 16, color: '#27ae60' },
+  { x: 26, y: 74, size: 12, color: '#ffd86b' },
+  { x: 74, y: 74, size: 12, color: '#e84393' },
+  { x: 50, y: 58, size: 15, color: '#ff6b6b' },
+  { x: 36, y: 60, size: 12, color: '#6bc9ff' },
+  { x: 64, y: 60, size: 12, color: '#ffd86b' },
+  { x: 44, y: 46, size: 13, color: '#27ae60' },
+  { x: 56, y: 46, size: 13, color: '#e74c3c' },
+  { x: 50, y: 34, size: 11, color: '#ffd86b' },
+  { x: 42, y: 28, size: 10, color: '#3498db' },
+  { x: 58, y: 28, size: 10, color: '#e84393' },
+  { x: 50, y: 20, size: 9,  color: '#f39c12' }
+];
+
+ornaments.forEach((o) => {
+  const el = document.createElement('div');
+  el.className = 'ornament';
+  el.style.left = o.x + '%';
+  el.style.top  = o.y + '%';
+  el.style.width  = o.size + 'px';
+  el.style.height = o.size + 'px';
+  el.style.background = `radial-gradient(circle at 32% 28%, #ffffff 0%, ${o.color} 45%, #000000 130%)`;
+  el.style.color = o.color;
+  el.style.animationDelay = (Math.random() * 2) + 's';
+  treeEl.appendChild(el);
+});
+</script>
+</body>
+</html>
